@@ -4,6 +4,7 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   CircleAlert,
   Flag,
@@ -311,6 +312,19 @@ const LevelPage: React.FC = () => {
             </div>
             {guide.analogy}
           </div>
+          <div className="rounded-md border border-border bg-background p-3 text-sm leading-relaxed">
+            <div className="flex items-center gap-1.5 text-primary text-xs font-medium mb-1">
+              <BookOpen className="size-3.5" />
+              配套阅读 ·《网安一本通》
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {level.bookRef.chapter} · {level.bookRef.chapterTitle}
+            </p>
+            <p className="mt-1 text-xs text-foreground">对应小节：{level.bookRef.sections}</p>
+            <p className="mt-1 text-[11px] text-muted-foreground leading-relaxed">
+              打开桌面的《网安一本通.html》，在左侧目录点对应章节，或用 Ctrl+F 搜索小节名，就能边看边练。
+            </p>
+          </div>
         </div>
 
         <div className="rounded-lg border border-border bg-card p-4 md:p-5 space-y-3">
@@ -411,6 +425,13 @@ const LevelPage: React.FC = () => {
                 );
               })}
             </ol>
+            <div className="rounded-md border border-border bg-background p-3 text-xs leading-relaxed">
+              <div className="flex items-center gap-1.5 text-primary font-medium mb-1">
+                <Monitor className="size-3.5" />
+                Windows 小贴士
+              </div>
+              <p className="text-muted-foreground">{guide.windowsTip}</p>
+            </div>
             {currentStepIndex !== -1 ? (
               <div className="rounded-md border border-primary/30 bg-primary/10 px-3 py-2 text-xs text-primary">
                 当前建议：先做 Step {currentStepIndex + 1} —— {steps[currentStepIndex]?.title}

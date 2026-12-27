@@ -1,6 +1,8 @@
-import type { LevelBeginnerGuide, LevelCore, LevelMeta, LevelTier } from '../api.interface';
+import type { LevelBeginnerGuide, LevelBookRef, LevelCore, LevelMeta, LevelTier } from '../api.interface';
 import { LEVEL_TIERS } from '../api.interface';
 import { LEVEL_BEGINNER_GUIDES } from './beginner-guides';
+import { FALLBACK_WINDOWS_TIP, LEVEL_WINDOWS_TIPS } from './windows-tips';
+import { FALLBACK_BOOK_REF, LEVEL_BOOK_REFS } from './book-refs';
 import { noviceLevels } from './novice';
 import { advancedLevels } from './advanced';
 import { bossLevels } from './boss';
@@ -11,6 +13,7 @@ const FALLBACK_GUIDE: LevelBeginnerGuide = {
   steps: [{ title: '按提示操作并提交 flag', detail: '不用写代码，照着界面上的积木和按钮来。' }],
   terms: ['flag'],
   gentleError: '别着急，回到目标界面看看提示，再试一次。',
+  windowsTip: FALLBACK_WINDOWS_TIP,
 };
 
 const RAW_LEVELS: LevelCore[] = [...noviceLevels, ...advancedLevels, ...bossLevels].sort(
@@ -19,7 +22,11 @@ const RAW_LEVELS: LevelCore[] = [...noviceLevels, ...advancedLevels, ...bossLeve
 
 export const ALL_LEVELS: LevelMeta[] = RAW_LEVELS.map((level) => ({
   ...level,
-  beginner: LEVEL_BEGINNER_GUIDES[level.id] ?? FALLBACK_GUIDE,
+  beginner: {
+    ...(LEVEL_BEGINNER_GUIDES[level.id] ?? FALLBACK_GUIDE),
+    windowsTip: LEVEL_WINDOWS_TIPS[level.id] ?? FALLBACK_WINDOWS_TIP,
+  },
+  bookRef: (LEVEL_BOOK_REFS[level.id] ?? FALLBACK_BOOK_REF) as LevelBookRef,
 }));
 
 export const TOTAL_LEVELS: number = ALL_LEVELS.length;

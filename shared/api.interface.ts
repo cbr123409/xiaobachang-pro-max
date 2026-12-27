@@ -93,6 +93,15 @@ export interface LevelBeginnerGuide {
   steps: LevelStep[];
   terms: string[];
   gentleError: string;
+  /** Windows 零基础小贴士：本关对应的 Windows 10/11 实际操作或安全提醒 */
+  windowsTip: string;
+}
+
+/** 关卡的《网安一本通》配套阅读章节 */
+export interface LevelBookRef {
+  chapter: string;
+  chapterTitle: string;
+  sections: string;
 }
 
 export interface LevelMeta {
@@ -112,9 +121,11 @@ export interface LevelMeta {
   arenaTitle: string;
   arenaIntro: string;
   beginner: LevelBeginnerGuide;
+  /** 对应《网安一本通》的章节，方便边看边练 */
+  bookRef: LevelBookRef;
 }
 
-export type LevelCore = Omit<LevelMeta, 'beginner'>;
+export type LevelCore = Omit<LevelMeta, 'beginner' | 'bookRef'>;
 
 /* ===== 等级称号 ===== */
 

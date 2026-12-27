@@ -1,6 +1,7 @@
 import type { LevelBeginnerGuide } from '../api.interface';
 
-export const LEVEL_BEGINNER_GUIDES: Record<string, LevelBeginnerGuide> = {
+// windowsTip 单独维护在 windows-tips.ts 里，这里只存基础引导内容
+export const LEVEL_BEGINNER_GUIDES: Record<string, Omit<LevelBeginnerGuide, 'windowsTip'>> = {
   'novice-01-http': {
     analogy:
       '就像你给快递站打了个电话问「我的包裹到了吗」，对方会回你一句话。你上网时，浏览器也在跟服务器「打电话」：你发出去的是请求，收回来的是响应。',
