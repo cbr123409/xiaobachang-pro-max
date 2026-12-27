@@ -1,0 +1,148 @@
+@import url("https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap");
+@import '@lark-apaas/client-toolkit/lib/index.css';
+@import "tw-animate-css";
+@import "./tailwind-theme.css";
+@import "./typography.css";
+
+@config "../../tailwind.config.ts";
+
+html,
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  min-height: 100%;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.lucide {
+  stroke-width: 1.75;
+}
+
+/* 记忆点：靶心圆环 + 通关弹孔 */
+.target-ring {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  flex: none;
+}
+.target-ring::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 9999px;
+  border: 1px solid var(--border);
+}
+.target-ring::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: var(--muted-foreground);
+  opacity: 0.45;
+}
+.target-ring.is-hit {
+  border-color: var(--primary);
+}
+.target-ring.is-hit::before {
+  border-color: hsl(18 90% 55% / 0.7);
+}
+.target-ring.is-hit::after {
+  background: var(--primary);
+  opacity: 1;
+  box-shadow: 0 0 0 4px hsl(18 90% 55% / 0.22);
+}
+.target-ring.is-wrong {
+  border-color: var(--warning);
+}
+.target-ring.is-wrong::after {
+  background: var(--warning);
+  opacity: 0.9;
+}
+
+@keyframes hitPulse {
+  0% {
+    box-shadow: 0 0 0 0 hsl(18 90% 55% / 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 16px hsl(18 90% 55% / 0);
+  }
+}
+.bullseye-hit {
+  animation: hitPulse 0.7s ease-out both;
+}
+
+/* 靶道网格背景纹理，仅用于装饰背景 */
+.arena-grid {
+  background-image:
+    linear-gradient(hsl(20 10% 22% / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(20 10% 22% / 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes flagPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  60% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.flag-pop {
+  animation: flagPop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(20 10% 24%);
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .flag-pop,
+  .bullseye-hit {
+    animation: none;
+  }
+}
